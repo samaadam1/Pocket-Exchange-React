@@ -1,4 +1,33 @@
+import { useState, useEffect } from 'react'
+import type { AppState, CurrencyCode } from './types'
+import { loadRates } from './rates'
+
+const initialState: AppState = {
+  from: "EUR",
+  to: "EGP",
+  amount: 0,
+  history: [],
+  filter: null,
+  status: "loading",
+}
+
 function App() {
+
+  // instead of createStore(initialState);
+  const [state, setState] = useState<AppState>(initialState)
+  const [rates, setRates] = useState<Record<CurrencyCode, number> | null>(null)
+  const statusIsLoading = state.status === "loading"
+
+
+  useEffect(() => {
+    //loaded is the object loadRates() returned
+    loadRates().then((loaded) => {
+      setRates(loaded)
+      setState((prev) => ({ ...prev, status: "ready" }))
+    })
+  }, [])
+
+
   return (
     <>
       <header className="header">
@@ -26,8 +55,10 @@ function App() {
               </select>
             </div>
           </div>
-          <button id="convert">Convert</button>
-          <output id="message"></output>
+          <button id="convert" disabled={statusIsLoading}>Convert</button>
+          <output id="message" className={statusIsLoading ? "loading" : ""}> {/* #message.loading */}
+            {statusIsLoading ? "Loading rates..." : ""}
+          </output>
           <output id="result"></output>
         </section>
         <hr />

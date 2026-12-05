@@ -47,6 +47,10 @@ button:disabled {
     color: red;
 }
 
+#message.loading {
+    color: blue;
+}
+
 #convert {
     margin-top: 10px;
     display: block;
