@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { AppState, CurrencyCode } from './types'
 import { loadRates } from './rates'
+import { convert, AddConversion } from './state'
 
 const initialState: AppState = {
   from: "EUR",
@@ -13,12 +14,17 @@ const initialState: AppState = {
 
 function App() {
 
-  // instead of createStore(initialState);
+  // instead of createStore(initialState) (stores data);
   const [state, setState] = useState<AppState>(initialState)
   const [rates, setRates] = useState<Record<CurrencyCode, number> | null>(null)
+  const [result, setResult] = useState("")
+  const [message, setMessage] = useState("")
+  const [amountText, setAmountText] = useState("")
+
   const statusIsLoading = state.status === "loading"
+  const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
 
-
+  // do this once, when the component first appears
   useEffect(() => {
     //loaded is the object loadRates() returned
     loadRates().then((loaded) => {
@@ -27,6 +33,35 @@ function App() {
     })
   }, [])
 
+  function handleConvert() {
+    if (!rates) return
+
+    if (!state.from || !state.to) {
+      setMessage("Please fill in all fields")
+      setResult("")
+      return
+    }
+    if (isNaN(state.amount)) {
+      setMessage("Enter a valid amount")
+      setResult("")
+      return
+    }
+    else if (state.amount < 0) {
+      setMessage("Enter an amount greater than 0")
+      setResult("")
+      return
+    }
+    else if (state.amount === 0) {
+      setMessage("Amount cannot be zero")
+      setResult("")
+      return
+    }
+
+    const value = convert(state.amount, state.from, state.to, rates)
+    setMessage("")
+    setResult(`${state.amount} ${state.from} = ${value.toFixed(2)} ${state.to}`)
+    setState(prev => AddConversion(prev, value))
+  }
 
   return (
     <>
@@ -39,27 +74,35 @@ function App() {
           <div className="convertion_input">
             <div>
               <label htmlFor="amount">Amount:</label>
-              <input type="number" id="amount" placeholder="0.00" min="0" step="any" />
+              <input type="number" id="amount" placeholder="0.00" min="0" step="any"
+                value={amountText}
+                onChange={(e) => {
+                  setAmountText(e.target.value)
+                  setState(prev => ({ ...prev, amount: Number(e.target.value) }))
+                }}
+              />
             </div>
             <div>
               <label htmlFor="from">From:</label>
-              <select id="from">
-                {/* options will be rendered from the currency list */}
+              <select id="from" value={state.from}
+                onChange={(e) => setState(prev => ({ ...prev, from: e.target.value as CurrencyCode }))}>
+                {currencies.map(code => <option key={code} value={code}>{code}</option>)}
               </select>
             </div>
             <button id="swap">Swap</button>
             <div>
               <label htmlFor="to">To:</label>
-              <select id="to">
-                {/* options will be rendered from the currency list */}
+              <select id="to" value={state.to}
+                onChange={(e) => setState(prev => ({ ...prev, to: e.target.value as CurrencyCode }))}>
+                {currencies.map(code => <option key={code} value={code}>{code}</option>)}
               </select>
             </div>
           </div>
-          <button id="convert" disabled={statusIsLoading}>Convert</button>
+          <button id="convert" disabled={statusIsLoading} onClick={handleConvert}>Convert</button>
           <output id="message" className={statusIsLoading ? "loading" : ""}> {/* #message.loading */}
-            {statusIsLoading ? "Loading rates..." : ""}
+            {statusIsLoading ? "Loading rates..." : message}
           </output>
-          <output id="result"></output>
+          <output id="result">{result}</output>
         </section>
         <hr />
 
