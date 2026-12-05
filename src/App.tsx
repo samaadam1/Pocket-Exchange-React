@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { AppState, CurrencyCode } from './types'
 import { loadRates } from './rates'
-import { convert, AddConversion } from './state'
+import { convert, AddConversion, swapCurrencies } from './state'
 
 const initialState: AppState = {
   from: "EUR",
@@ -89,7 +89,10 @@ function App() {
                 {currencies.map(code => <option key={code} value={code}>{code}</option>)}
               </select>
             </div>
-            <button id="swap">Swap</button>
+            <button id="swap"
+              onClick={() => setState(prev => swapCurrencies(prev))}>
+              Swap
+            </button>
             <div>
               <label htmlFor="to">To:</label>
               <select id="to" value={state.to}
