@@ -1,14 +1,14 @@
 import { useState, useEffect } from 'react'
 import type { AppState, CurrencyCode } from './types'
 import { loadRates } from './rates'
-import { convert, AddConversion, swapCurrencies } from './state'
+import { convert, AddConversion, swapCurrencies, getVisibleHistory, removeConversion } from './state'
 
 const initialState: AppState = {
   from: "EUR",
   to: "EGP",
   amount: 0,
   history: [],
-  filter: null,
+  filter: "",
   status: "loading",
 }
 
@@ -23,6 +23,7 @@ function App() {
 
   const statusIsLoading = state.status === "loading"
   const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
+  const visibleHistory = getVisibleHistory(state)
 
   // do this once, when the component first appears
   useEffect(() => {
@@ -61,6 +62,10 @@ function App() {
     setMessage("")
     setResult(`${state.amount} ${state.from} = ${value.toFixed(2)} ${state.to}`)
     setState(prev => AddConversion(prev, value))
+  }
+
+  function handleDelete(id: number) {
+    setState(prev => removeConversion(prev, id))
   }
 
   return (
@@ -114,27 +119,35 @@ function App() {
             <span>History</span>
             <div className="history_filter">
               <label htmlFor="filter_history">Filter:</label>
-              <select id="filter_history" defaultValue="">
+              <select id="filter_history"
+                value={state.filter}
+                onChange={(e) => {
+                  const selectedFilter = e.target.value as CurrencyCode | ""
+                  setState(prev => ({ ...prev, filter: selectedFilter }))
+                }}>
                 <option value="">All</option>
-                {/* currency options will be rendered here */}
+                {currencies.map(code => <option key={code} value={code}>{code}</option>)}
               </select>
             </div>
           </div>
           <hr />
           <ul id="history_list">
-            {/* Each history item will be rendered here from state, replacing the old <template>:
-            <li key={conversion.id}>
-              <span className="history_item_text"></span>
-              <button
-                type="button"
-                className="conversion_delete_button"
-                data-id={conversion.id}
-                onClick={() => handleDelete(conversion.id)}
-              >
-                x
-              </button>
-            </li>
-            */}
+            {
+              visibleHistory.map(conversion => (
+                <li key={conversion.id}>
+                  <span className="history_item_text">
+                    {conversion.amount} {conversion.from} = {conversion.result.toFixed(2)} {conversion.to}
+                  </span>
+                  <button
+                    type="button"
+                    className="conversion_delete_button"
+                    data-id={conversion.id}
+                    onClick={() => handleDelete(conversion.id)}
+                  >
+                    x
+                  </button>
+                </li>
+              ))}
           </ul>
           <hr />
           <div className="history_footer">

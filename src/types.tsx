@@ -18,7 +18,7 @@ export interface AppState {
     to: CurrencyCode;
     amount: number;
     history: Conversion[];
-    filter: CurrencyCode | null;
+    filter: CurrencyCode | "";
     status: statusState;
 
 }
