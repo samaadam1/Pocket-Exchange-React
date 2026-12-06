@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react'
 import type { AppState, CurrencyCode } from './types'
 import { loadRates } from './rates'
-import { convert, AddConversion, swapCurrencies, getVisibleHistory, removeConversion, getTotals, clearVisibleHistory } from './state'
+import {
+  convert, AddConversion, swapCurrencies, getVisibleHistory, removeConversion, getTotals, clearVisibleHistory
+  , setLastId, nextId
+} from './state'
+import { loadHistory, saveHistory, saveLastId, loadLastId } from './storage'
 
 const initialState: AppState = {
   from: "EUR",
@@ -15,7 +19,12 @@ const initialState: AppState = {
 function App() {
 
   // instead of createStore(initialState) (stores data);
-  const [state, setState] = useState<AppState>(initialState)
+  const [state, setState] = useState<AppState>(() => {
+    const savedHistory = loadHistory()
+    setLastId(loadLastId())
+    return savedHistory ? { ...initialState, history: savedHistory } : initialState
+  })
+
   const [rates, setRates] = useState<Record<CurrencyCode, number> | null>(null)
   const [result, setResult] = useState("")
   const [message, setMessage] = useState("")
@@ -27,6 +36,7 @@ function App() {
   const totalResults = getTotals(visibleHistory)
 
   // do this once, when the component first appears
+
   useEffect(() => {
     //loaded is the object loadRates() returned
     loadRates().then((loaded) => {
@@ -34,6 +44,11 @@ function App() {
       setState((prev) => ({ ...prev, status: "ready" }))
     })
   }, [])
+
+  useEffect(() => {
+    saveHistory(state)
+    saveLastId()
+  }, [state.history]) // save history and lastId whenever the history changes
 
   function handleConvert() {
     if (!rates) return
@@ -62,7 +77,8 @@ function App() {
     const value = convert(state.amount, state.from, state.to, rates)
     setMessage("")
     setResult(`${state.amount} ${state.from} = ${value.toFixed(2)} ${state.to}`)
-    setState(prev => AddConversion(prev, value))
+    const id = nextId()
+    setState(prev => AddConversion(prev, value, id))
   }
 
   function handleDelete(id: number) {

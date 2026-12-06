@@ -27,10 +27,10 @@ export function convert(amount: number, from: CurrencyCode, to: CurrencyCode, ra
     return (amount * toRate) / fromRate;
 }
 
-export function AddConversion(state: AppState, result: number): AppState {
+export function AddConversion(state: AppState, result: number, id: number): AppState {
 
     const newConversion: Conversion = {
-        id: nextId(),
+        id: id,
         from: state.from,
         to: state.to,
         amount: state.amount,
