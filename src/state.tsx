@@ -60,6 +60,12 @@ export function getVisibleHistory(state: AppState): Conversion[] {
     return state.history;
 }
 
+export function clearVisibleHistory(state: AppState): AppState {
+    const visibleIds = getVisibleHistory(state).map((c) => c.id)
+    // the row is kept when its id is not in the list
+    return { ...state, history: state.history.filter((c) => !visibleIds.includes(c.id)) }
+}
+
 export function getTotals(FilteredHistory: Conversion[]): Record<CurrencyCode, number> {
 
     // some currencies may be filtered out

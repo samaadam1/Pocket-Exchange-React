@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import type { AppState, CurrencyCode } from './types'
 import { loadRates } from './rates'
-import { convert, AddConversion, swapCurrencies, getVisibleHistory, removeConversion } from './state'
+import { convert, AddConversion, swapCurrencies, getVisibleHistory, removeConversion, getTotals, clearVisibleHistory } from './state'
 
 const initialState: AppState = {
   from: "EUR",
@@ -24,6 +24,7 @@ function App() {
   const statusIsLoading = state.status === "loading"
   const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
   const visibleHistory = getVisibleHistory(state)
+  const totalResults = getTotals(visibleHistory)
 
   // do this once, when the component first appears
   useEffect(() => {
@@ -152,8 +153,16 @@ function App() {
           <hr />
           <div className="history_footer">
             <span>Totals: </span>
-            <output id="total_conversions">0</output>
-            <button id="clear_history">Clear All</button>
+            <output id="total_conversions">
+              {// gives [key, value] pairs
+                Object.entries(totalResults).map(([code, total]) => (
+                  <span key={code}>{code}: {total.toFixed(2)} | </span>
+                ))}
+            </output>
+            <button id="clear_history"
+              onClick={() => setState(prev => clearVisibleHistory(prev))}>
+              Clear All
+            </button>
           </div>
         </section>
       </main>
