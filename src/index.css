@@ -78,7 +78,7 @@ button:disabled {
     /* items go to a second line instead of overflowing */
 }
 
-.history_header {
+.filter_header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;

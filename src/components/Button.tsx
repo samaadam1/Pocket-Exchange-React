@@ -7,7 +7,7 @@ interface ButtonProps {
 
 export function Button({ text, onClick, disabled = false, className = "" }: ButtonProps) {
     return (
-        <button onClick={onClick} disabled={disabled} className={className}>
+        <button type="button" onClick={onClick} disabled={disabled} className={className}>
             {text}
         </button>
     );

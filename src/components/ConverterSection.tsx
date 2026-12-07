@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import type { AppState, CurrencyCode } from '../types'
 import { convert, AddConversion, swapCurrencies, nextId } from '../state';
-import { InputField } from './InputNumber';
+import { InputNumber } from './InputNumber';
 import { SelectField } from './SelectField';
 import { Button } from './Button';
 
@@ -51,9 +51,9 @@ export function ConverterSection({ state, setState, rates }: ConverterSectionPro
     }
 
     return (
-        <section className="covertion">
+        <section className="convertion">
             <div className="convertion_input">
-                <InputField
+                <InputNumber
                     id="amount"
                     label="Amount:"
                     amountText={amountText}

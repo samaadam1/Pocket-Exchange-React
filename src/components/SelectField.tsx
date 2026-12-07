@@ -16,7 +16,7 @@ export function SelectField<T extends string>({
     includeAll = false,
 }: SelectFieldProps<T>) {
     return (
-        <div>
+        <div className="select_field">
             <label htmlFor={id}>{label}</label>
             <select
                 id={id}
