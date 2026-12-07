@@ -123,7 +123,7 @@ function App() {
               </select>
             </div>
           </div>
-          <button id="convert" disabled={statusIsLoading} onClick={handleConvert}>Convert</button>
+          <button className="convert" disabled={statusIsLoading} onClick={handleConvert}>Convert</button>
           <output id="message" className={statusIsLoading ? "loading" : ""}> {/* #message.loading */}
             {statusIsLoading ? "Loading rates..." : message}
           </output>
@@ -175,7 +175,7 @@ function App() {
                   <span key={code}>{code}: {total.toFixed(2)} | </span>
                 ))}
             </output>
-            <button id="clear_history"
+            <button className="clear_history"
               onClick={() => setState(prev => clearVisibleHistory(prev))}>
               Clear All
             </button>
