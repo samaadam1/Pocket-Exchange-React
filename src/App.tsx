@@ -1,13 +1,19 @@
-import {useConverterStore} from "./hooks/useConverterStore";
+import { useConverterStore } from "./hooks/useConverterStore";
 import { ConverterSection } from "./components/ConverterSection";
 import { HistorySection } from "./components/HistorySection";
-export function App() {
-  const { state, setState, rates} = useConverterStore();
+import { Card } from "./components/Card";
+
+export default function App() {
+  const { state, setState, rates } = useConverterStore();
 
   return (
     <main>
-      <ConverterSection state={state} setState={setState} rates={rates} />
-      <HistorySection state={state} setState={setState} rates={rates} />
+      <Card title="Pocket Exchange">
+        <ConverterSection state={state} setState={setState} rates={rates} />
+        <hr />
+        <HistorySection state={state} setState={setState} rates={rates} />
+        <hr />
+      </Card>
     </main>
   );
 }
