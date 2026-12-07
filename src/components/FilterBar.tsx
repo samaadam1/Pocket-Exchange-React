@@ -2,9 +2,8 @@ import { SelectField } from "./SelectField";
 
 interface FilterBarProps<T extends string> {
     title: string;
-    className?: string;
+    //className?: string;
     filterId: string;
-    filterLabel: string;
     filterValue: T | "";
     filterOptions: T[];
     onFilterChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
@@ -13,20 +12,18 @@ interface FilterBarProps<T extends string> {
 
 export function FilterBar<T extends string>({
     title,
-    className = "",
     filterId,
-    filterLabel,
     filterValue,
     filterOptions,
     onFilterChange,
     includeAll = false,
 }: FilterBarProps<T>) {
     return (
-        <div className={className}>
+        <div className="filter_header">
             <span>{title}</span>
             <SelectField
                 id={filterId}
-                label={filterLabel}
+                label="Filter:"
                 value={filterValue}
                 options={filterOptions}
                 onChange={onFilterChange}
