@@ -25,13 +25,14 @@ export function SelectField({
                 value={value}
                 onChange={onChange}
             >
-                {includeAll && <option value="">All</option>} // conditionally render the "All" option if includeAll is true
+                {/*conditionally render the "All" option if includeAll is true */}
+                {includeAll && <option value="">All</option>}
                 {options.map((code) => (
                     <option key={code} value={code}>
                         {code}
                     </option>
                 ))}
             </select>
-        </div >
+        </div>
     );
 }
