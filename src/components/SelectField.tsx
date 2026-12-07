@@ -1,22 +1,20 @@
-import type { CurrencyCode } from "../types";
-
-interface SelectFieldProps {
+interface SelectFieldProps<T extends string> {
     id: string;
     label: string;
-    value: CurrencyCode | "";
-    options: CurrencyCode[];
+    value: T | "";
+    options: T[];
     onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
     includeAll?: boolean;
 }
 
-export function SelectField({
+export function SelectField<T extends string>({
     id,
     label,
     value,
     options,
     onChange,
     includeAll = false,
-}: SelectFieldProps) {
+}: SelectFieldProps<T>) {
     return (
         <div>
             <label htmlFor={id}>{label}</label>
