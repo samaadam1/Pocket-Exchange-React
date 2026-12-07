@@ -29,7 +29,7 @@ button:disabled {
     /* fades the whole button, text included. */
 }
 
-#clear_history {
+.clear_history {
     margin-top: 10px;
     display: block;
 }
@@ -51,7 +51,7 @@ button:disabled {
     color: blue;
 }
 
-#convert {
+.convert {
     margin-top: 10px;
     display: block;
     background-color: rgb(93, 93, 220);
