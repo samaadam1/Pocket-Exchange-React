@@ -83,7 +83,7 @@ function App() {
 
   function handleDelete(id: number) {
     setState(prev => removeConversion(prev, id))
-  }
+  } // dumb component and 
 
   return (
     <>
