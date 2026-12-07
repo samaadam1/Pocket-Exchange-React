@@ -1,3 +1,5 @@
+import { InputField } from './InputField';
+
 interface InputNumberProps {
     id: string;
     label: string;
@@ -5,19 +7,22 @@ interface InputNumberProps {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-export function InputField({
+export function InputNumber({
     id,
     label,
     amountText,
     onChange,
 }: InputNumberProps) {
     return (
-        <div>
-            <label htmlFor={id}>{label}</label>
-            <input type="number" id={id} placeholder="0.00" min="0" step="any"
-                value={amountText}
-                onChange={onChange}
-            />
-        </div>
+
+        <InputField
+            id={id}
+            label={label}
+            amountText={amountText}
+            onChange={onChange}
+            placeholder="0.00"
+            min="0"
+            step="any"
+        />
     );
 }
