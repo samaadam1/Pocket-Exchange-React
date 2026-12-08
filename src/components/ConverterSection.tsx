@@ -20,7 +20,10 @@ export function ConverterSection({ state, setState, rates }: ConverterSectionPro
     const statusIsLoading = state.status === "loading";
     const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : [];
 
+
+
     function handleConvert() {
+        const amount = Number(amountText);
         if (!rates) return;
 
         if (!state.from || !state.to) {
@@ -28,27 +31,28 @@ export function ConverterSection({ state, setState, rates }: ConverterSectionPro
             setResult("");
             return;
         }
-        if (isNaN(state.amount)) {
+        if (isNaN(amount)) {
             setMessage("Enter a valid amount");
             setResult("");
             return;
         }
-        if (state.amount < 0) {
+        if (amount < 0) {
             setMessage("Enter an amount greater than 0");
             setResult("");
             return;
         }
-        if (state.amount === 0) {
+        if (amount === 0) {
             setMessage("Amount cannot be zero");
             setResult("");
             return;
         }
 
-        const value = convert(state.amount, state.from, state.to, rates);
+        const value = convert(amount, state.from, state.to, rates);
         setMessage("");
-        setResult(`${state.amount} ${state.from} = ${value.toFixed(2)} ${state.to}`);
+        setResult(`${amount} ${state.from} = ${value.toFixed(2)} ${state.to}`);
         const id = nextId();
-        setState(prev => AddConversion(prev, value, id));
+        const date = new Date().toISOString();
+        setState(prev => AddConversion(prev, amount, value, id, date));
     }
 
     return (
@@ -60,7 +64,7 @@ export function ConverterSection({ state, setState, rates }: ConverterSectionPro
                     amountText={amountText}
                     onChange={(e) => {
                         setAmountText(e.target.value);
-                        setState(prev => ({ ...prev, amount: Number(e.target.value) }));
+                        //setState(prev => ({ ...prev, amount: Number(e.target.value) }));
                     }}
                 />
                 <SelectField

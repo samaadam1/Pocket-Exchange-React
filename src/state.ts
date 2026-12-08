@@ -27,15 +27,15 @@ export function convert(amount: number, from: CurrencyCode, to: CurrencyCode, ra
     return (amount * toRate) / fromRate;
 }
 
-export function AddConversion(state: AppState, result: number, id: number): AppState {
+export function AddConversion(state: AppState,amount: number, result: number, id: number, date: string): AppState {
 
     const newConversion: Conversion = {
         id: id,
         from: state.from,
         to: state.to,
-        amount: state.amount,
+        amount: amount,
         result: result,
-        date: new Date().toISOString(),
+        date: date,
     };
     const newHistory = [newConversion, ...state.history].slice(0, maxHistoryLength);
     return { ...state, history: newHistory };

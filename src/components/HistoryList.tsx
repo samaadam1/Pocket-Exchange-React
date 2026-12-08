@@ -3,7 +3,7 @@ import { removeConversion } from '../state';
 import { Button } from './Button';
 
 interface HistoryItemProps {
-    state: AppState;
+    // state?: AppState;
     setState: React.Dispatch<React.SetStateAction<AppState>>;
     visibleHistory: Conversion[];
 }
