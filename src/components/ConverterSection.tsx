@@ -4,6 +4,7 @@ import { convert, AddConversion, swapCurrencies, nextId } from '../state';
 import { InputNumber } from './InputNumber';
 import { SelectField } from './SelectField';
 import { Button } from './Button';
+import { Message } from './Message';
 
 interface ConverterSectionProps {
     state: AppState;
@@ -87,9 +88,7 @@ export function ConverterSection({ state, setState, rates }: ConverterSectionPro
                 disabled={statusIsLoading}
                 onClick={handleConvert}
             />
-            <output id="message" className={statusIsLoading ? "loading" : ""}>
-                {statusIsLoading ? "Loading rates..." : message}
-            </output>
+            <Message message={message} statusIsLoading={statusIsLoading} />
             <output id="result">{result}</output>
         </section>
     );
