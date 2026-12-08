@@ -1,5 +1,6 @@
 interface InputFieldProps {
     id: string;
+    type: string;
     label: string;
     amountText: string;
     placeholder?: string;
@@ -11,6 +12,7 @@ interface InputFieldProps {
 export function InputField({
     id,
     label,
+    type,
     amountText,
     placeholder,
     min,
@@ -20,7 +22,7 @@ export function InputField({
     return (
         <div>
             <label htmlFor={id}>{label}</label>
-            <input type="number" id={id} placeholder={placeholder} min={min} step={step}
+            <input type={type} id={id} placeholder={placeholder} min={min} step={step}
                 value={amountText}
                 onChange={onChange}
             />

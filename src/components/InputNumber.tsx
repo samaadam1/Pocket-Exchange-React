@@ -17,6 +17,7 @@ export function InputNumber({
 
         <InputField
             id={id}
+            type="number"
             label={label}
             amountText={amountText}
             onChange={onChange}
