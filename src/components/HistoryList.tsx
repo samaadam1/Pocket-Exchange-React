@@ -1,15 +1,14 @@
-import type { AppState, Conversion } from '../types'
+import type { Conversion } from '../types'
 import { HistoryItem } from './HistoryItem';
 
 interface HistoryItemProps {
-    // state?: AppState;
-    setState: React.Dispatch<React.SetStateAction<AppState>>;
     visibleHistory: Conversion[];
+    onDelete: (id: number) => void;
 }
 
 export function HistoryList({
-    setState,
-    visibleHistory
+    visibleHistory,
+    onDelete,
 }: HistoryItemProps) {
 
     //const visibleHistory = getVisibleHistory(state)
@@ -23,7 +22,7 @@ export function HistoryList({
                         <li key={conversion.id}>
                             <HistoryItem
                                 conversion={conversion}
-                                setState={setState}
+                                onDelete={onDelete}
                             />
                         </li>
                     ))}

@@ -2,7 +2,8 @@ import type { AppState, CurrencyCode } from '../types'
 import { FilterBar } from './FilterBar';
 import { HistoryList } from './HistoryList';
 import { TotalResult } from './TotalResult';
-import { getVisibleHistory } from '../state';
+import { clearVisibleHistory, getTotals, getVisibleHistory, removeConversion } from '../state';
+
 
 interface HistorySectionProps {
     state: AppState;
@@ -10,8 +11,18 @@ interface HistorySectionProps {
     rates: Record<CurrencyCode, number> | null;
 }
 export function HistorySection({ state, setState, rates }: HistorySectionProps) {
+
     const visibleHistory = getVisibleHistory(state)
     const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
+    const totalResults = getTotals(visibleHistory)
+
+    function handleDelete(id: number) {
+        setState(prev => removeConversion(prev, id))
+    }
+    function handleClear() {
+        setState(prev => clearVisibleHistory(prev))
+    }
+
     return (<section className="history">
         <FilterBar<CurrencyCode>
             title="History"
@@ -24,7 +35,8 @@ export function HistorySection({ state, setState, rates }: HistorySectionProps) 
             }}
             includeAll
         />
-        <HistoryList state={state} setState={setState} visibleHistory={visibleHistory} />
-        <TotalResult visibleHistory={visibleHistory} setState={setState} />
+        <HistoryList visibleHistory={visibleHistory} onDelete={handleDelete} />
+        <TotalResult totalResults={totalResults} onClear={handleClear} />
+
     </section>)
 }

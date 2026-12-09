@@ -1,22 +1,20 @@
 import { Button } from './Button';
-import type { AppState, Conversion } from '../types'
-import { removeConversion } from '../state';
+import type { Conversion } from '../types'
 
 type HistoryItemProps = {
     conversion: Conversion;
-    setState: React.Dispatch<React.SetStateAction<AppState>>;
+    onDelete: (id: number) => void;
 }
 
 export function HistoryItem({
     conversion,
-    setState
+    onDelete,
 }: HistoryItemProps) {
 
-    function handleDelete(id: number) {
-        setState(prev => removeConversion(prev, id))
-    }
+
 
     return (
+        //Fragment is used here to avoid adding an extra div around the content of the list item
         <>
             <span className="history_item_text">
                 {conversion.amount} {conversion.from} = {conversion.result.toFixed(2)} {conversion.to}
@@ -24,7 +22,7 @@ export function HistoryItem({
             <Button
                 className="conversion_delete_button"
                 data-id={conversion.id}
-                onClick={() => handleDelete(conversion.id)}
+                onClick={() => onDelete(conversion.id)}
                 text="x"
             >
             </Button>
