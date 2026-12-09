@@ -4,7 +4,6 @@ import { HistoryList } from './HistoryList';
 import { TotalResult } from './TotalResult';
 import { clearVisibleHistory, getTotals, getVisibleHistory, removeConversion } from '../state';
 
-
 interface HistorySectionProps {
     state: AppState;
     setState: React.Dispatch<React.SetStateAction<AppState>>;
@@ -22,6 +21,10 @@ export function HistorySection({ state, setState, rates }: HistorySectionProps) 
     function handleClear() {
         setState(prev => clearVisibleHistory(prev))
     }
+    function handleFilterChange(e: React.ChangeEvent<HTMLSelectElement>) {
+        const selectedFilter = e.target.value as CurrencyCode | ""
+        setState(prev => ({ ...prev, filter: selectedFilter }))
+    }
 
     return (<section className="history">
         <FilterBar<CurrencyCode>
@@ -29,10 +32,7 @@ export function HistorySection({ state, setState, rates }: HistorySectionProps) 
             filterId="filter_history"
             filterValue={state.filter}
             filterOptions={currencies}
-            onFilterChange={(e) => {
-                const selectedFilter = e.target.value as CurrencyCode | ""
-                setState(prev => ({ ...prev, filter: selectedFilter }))
-            }}
+            onFilterChange={handleFilterChange}
             includeAll
         />
         <HistoryList visibleHistory={visibleHistory} onDelete={handleDelete} />
