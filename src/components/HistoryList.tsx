@@ -1,6 +1,5 @@
 import type { AppState, Conversion } from '../types'
-import { removeConversion } from '../state';
-import { Button } from './Button';
+import { HistoryItem } from './HistoryItem';
 
 interface HistoryItemProps {
     // state?: AppState;
@@ -15,9 +14,6 @@ export function HistoryList({
 
     //const visibleHistory = getVisibleHistory(state)
 
-    function handleDelete(id: number) {
-        setState(prev => removeConversion(prev, id))
-    }
     return (
         <>
             <hr />
@@ -25,17 +21,10 @@ export function HistoryList({
                 {
                     visibleHistory.map(conversion => (
                         <li key={conversion.id}>
-                            <span className="history_item_text">
-                                {conversion.amount} {conversion.from} = {conversion.result.toFixed(2)} {conversion.to}
-                            </span>
-                            <Button
-                                className="conversion_delete_button"
-                                data-id={conversion.id}
-                                onClick={() => handleDelete(conversion.id)}
-                                text="x"
-                            >
-                            </Button>
-
+                            <HistoryItem
+                                conversion={conversion}
+                                setState={setState}
+                            />
                         </li>
                     ))}
             </ul>
