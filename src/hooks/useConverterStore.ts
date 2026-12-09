@@ -7,7 +7,6 @@ import { setLastId } from '../state';
 const initialState: AppState = {
     from: "EUR",
     to: "EGP",
-    amount: 0,
     history: [],
     filter: "",
     status: "loading",
