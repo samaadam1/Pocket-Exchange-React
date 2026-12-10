@@ -13,6 +13,7 @@ const initialState: AppState = {
 }
 
 export function useConverterStore() {
+    //check another hook
     const [state, setState] = useState<AppState>(() => {
         const savedHistory = loadHistory();
         setLastId(loadLastId());
@@ -26,7 +27,7 @@ export function useConverterStore() {
             setRates(loaded);
             setState((prev) => ({ ...prev, status: "ready" }));
         });
-    }, []);
+    }, []); // Dependency Array
 
     useEffect(() => {
         saveHistory(state);

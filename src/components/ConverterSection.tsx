@@ -5,14 +5,15 @@ import { InputNumber } from './InputNumber';
 import { SelectField } from './SelectField';
 import { Button } from './Button';
 import { Message } from './Message';
+import { useConverterStore } from '../hooks/useConverterStore';
 
 interface ConverterSectionProps {
-    state: AppState;
-    setState: React.Dispatch<React.SetStateAction<AppState>>;
-    rates: Record<CurrencyCode, number> | null;
 }
 
-export function ConverterSection({ state, setState, rates }: ConverterSectionProps) {
+export function ConverterSection({ }: ConverterSectionProps) {
+
+    const { state, setState, rates } = useConverterStore();
+
     const [amountText, setAmountText] = useState("");
     const [result, setResult] = useState("");
     const [message, setMessage] = useState("");
@@ -21,38 +22,55 @@ export function ConverterSection({ state, setState, rates }: ConverterSectionPro
     const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : [];
 
 
-
     function handleConvert() {
         const amount = Number(amountText);
-        if (!rates) return;
-
-        if (!state.from || !state.to) {
-            setMessage("Please fill in all fields");
+        const validateInput = handleValidateAmountMessage(amount);
+        if (!validateInput) {
             setResult("");
             return;
         }
-        if (isNaN(amount)) {
-            setMessage("Enter a valid amount");
-            setResult("");
-            return;
-        }
-        if (amount < 0) {
-            setMessage("Enter an amount greater than 0");
-            setResult("");
-            return;
-        }
-        if (amount === 0) {
-            setMessage("Amount cannot be zero");
-            setResult("");
-            return;
-        }
-
-        const value = convert(amount, state.from, state.to, rates);
-        setMessage("");
-        setResult(`${amount} ${state.from} = ${value.toFixed(2)} ${state.to}`);
+        const value = handleConversionValueCalculation(amount);
         const id = nextId();
         const date = new Date().toISOString();
         setState(prev => AddConversion(prev, amount, value, id, date));
+    }
+    
+    function handleConversionValueCalculation(amount: number): number {
+        const value = convert(amount, state.from, state.to, rates!);
+        setMessage("");
+        setResult(`${amount} ${state.from} = ${value.toFixed(2)} ${state.to}`);
+        return value;
+    }
+    function handleValidateAmountMessage(amount: number): boolean {
+        if (!rates) return false;
+
+        if (!state.from || !state.to) {
+            setMessage("Please fill in all fields");
+            return false;
+        }
+        if (isNaN(amount)) {
+            setMessage("Enter a valid amount");
+            return false;
+        }
+        if (amount < 0) {
+            setMessage("Enter an amount greater than 0");
+            return false;
+        }
+        if (amount === 0) {
+            setMessage("Amount cannot be zero");
+            return false;
+        }
+        return true;
+    }
+    function handleAmountChange(e: React.ChangeEvent<HTMLInputElement>) {
+        setAmountText(e.target.value);
+    }
+
+    function handleSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
+        setState(prev => ({ ...prev, to: e.target.value as CurrencyCode }))
+    }
+    function handleSwapClick() {
+        setState(prev => swapCurrencies(prev))
     }
 
     return (
@@ -62,28 +80,25 @@ export function ConverterSection({ state, setState, rates }: ConverterSectionPro
                     id="amount"
                     label="Amount:"
                     amountText={amountText}
-                    onChange={(e) => {
-                        setAmountText(e.target.value);
-                        //setState(prev => ({ ...prev, amount: Number(e.target.value) }));
-                    }}
+                    onChange={handleAmountChange}
                 />
                 <SelectField
                     id="from"
                     label="From:"
                     value={state.from}
                     options={currencies}
-                    onChange={(e) => setState(prev => ({ ...prev, from: e.target.value as CurrencyCode }))}
+                    onChange={handleSelectChange}
                 />
                 <Button
                     text="Swap"
-                    onClick={() => setState(prev => swapCurrencies(prev))}
+                    onClick={handleSwapClick}
                 />
                 <SelectField
                     id="to"
                     label="To:"
                     value={state.to}
                     options={currencies}
-                    onChange={(e) => setState(prev => ({ ...prev, to: e.target.value as CurrencyCode }))}
+                    onChange={handleSelectChange}
                 />
             </div>
             <Button
