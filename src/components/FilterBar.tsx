@@ -1,23 +1,28 @@
+import { useConverterStore } from "../hooks/useConverterStore";
+import type { CurrencyCode } from "../types";
 import { SelectField } from "./SelectField";
 
-interface FilterBarProps<T extends string> {
+interface FilterBarProps{
     title: string;
     //className?: string;
     filterId: string;
-    filterValue: T | "";
-    filterOptions: T[];
-    onFilterChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
+    filterValue: CurrencyCode | "";
     includeAll?: boolean;
 }
 
-export function FilterBar<T extends string>({
+export function FilterBar({
     title,
     filterId,
     filterValue,
-    filterOptions,
-    onFilterChange,
     includeAll = false,
-}: FilterBarProps<T>) {
+}: FilterBarProps) {
+    const { updateState, rates } = useConverterStore()
+    const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
+
+    function handleFilterChange(e: React.ChangeEvent<HTMLSelectElement>) {
+        const selectedFilter = e.target.value as CurrencyCode | ""
+        updateState(prev => ({ ...prev, filter: selectedFilter }))
+    }
     return (
         <div className="filter_header">
             <span>{title}</span>
@@ -25,8 +30,8 @@ export function FilterBar<T extends string>({
                 id={filterId}
                 label="Filter:"
                 value={filterValue}
-                options={filterOptions}
-                onChange={onFilterChange}
+                options={currencies}
+                onChange={handleFilterChange}
                 includeAll={includeAll}
             />
         </div>

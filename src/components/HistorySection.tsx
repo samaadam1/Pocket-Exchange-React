@@ -1,42 +1,27 @@
-import type { AppState, CurrencyCode } from '../types'
 import { FilterBar } from './FilterBar';
 import { HistoryList } from './HistoryList';
-import { TotalResult } from './TotalResult';
-import { clearVisibleHistory, getTotals, getVisibleHistory, removeConversion } from '../state';
+import { TotalResult } from './HistoryTotalResult';
+import { getVisibleHistory } from '../state';
+import { useConverterStore } from "../hooks/useConverterStore";
 
 interface HistorySectionProps {
-    state: AppState;
-    setState: React.Dispatch<React.SetStateAction<AppState>>;
-    rates: Record<CurrencyCode, number> | null;
+
 }
-export function HistorySection({ state, setState, rates }: HistorySectionProps) {
+export function HistorySection({ }: HistorySectionProps) {
 
-    const visibleHistory = getVisibleHistory(state)
-    const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
-    const totalResults = getTotals(visibleHistory)
+    const { getSyncState } = useConverterStore();
+    const visibleHistory = getVisibleHistory(getSyncState)
 
-    function handleDelete(id: number) {
-        setState(prev => removeConversion(prev, id))
-    }
-    function handleClear() {
-        setState(prev => clearVisibleHistory(prev))
-    }
-    function handleFilterChange(e: React.ChangeEvent<HTMLSelectElement>) {
-        const selectedFilter = e.target.value as CurrencyCode | ""
-        setState(prev => ({ ...prev, filter: selectedFilter }))
-    }
 
     return (<section className="history">
-        <FilterBar<CurrencyCode>
+        <FilterBar
             title="History"
             filterId="filter_history"
-            filterValue={state.filter}
-            filterOptions={currencies}
-            onFilterChange={handleFilterChange}
+            filterValue={getSyncState.filter}
             includeAll
         />
-        <HistoryList visibleHistory={visibleHistory} onDelete={handleDelete} />
-        <TotalResult totalResults={totalResults} onClear={handleClear} />
+        <HistoryList visibleHistory={visibleHistory} />
+        <TotalResult visibleHistory={visibleHistory} />
 
     </section>)
 }

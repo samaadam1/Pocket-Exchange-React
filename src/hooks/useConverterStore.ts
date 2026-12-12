@@ -1,38 +1,27 @@
 import { useState, useEffect } from 'react'
-import type { AppState, CurrencyCode } from '../types'
+import type { CurrencyCode } from '../types'
 import { loadRates } from '../rates'
-import { loadHistory, saveHistory, saveLastId, loadLastId } from '../storage'
-import { setLastId } from '../state';
-
-const initialState: AppState = {
-    from: "EUR",
-    to: "EGP",
-    history: [],
-    filter: "",
-    status: "loading",
-}
+import { saveHistory, saveLastId } from '../storage'
+import { store } from '../store';
+import { useSyncExternalStore } from "react";
 
 export function useConverterStore() {
-    //check another hook
-    const [state, setState] = useState<AppState>(() => {
-        const savedHistory = loadHistory();
-        setLastId(loadLastId());
-        return savedHistory ? { ...initialState, history: savedHistory } : initialState;
-    });
+    // Call store.getState() for me now, and re-render this component every time store updates.
+    const getSyncState = useSyncExternalStore(store.subscribe, store.getState);
 
     const [rates, setRates] = useState<Record<CurrencyCode, number> | null>(null);
 
     useEffect(() => {
         loadRates().then((loaded) => {
             setRates(loaded);
-            setState((prev) => ({ ...prev, status: "ready" }));
+            store.updateState((prev) => ({ ...prev, status: "ready" }));
         });
     }, []); // Dependency Array
 
     useEffect(() => {
-        saveHistory(state);
+        saveHistory(getSyncState);
         saveLastId();
-    }, [state.history]);
+    }, [getSyncState.history]);
 
-    return { state, setState, rates };
+    return { getSyncState, updateState: store.updateState, rates };
 }

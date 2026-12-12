@@ -1,17 +1,21 @@
-import type { Conversion } from '../types'
+import { useConverterStore } from '../hooks/useConverterStore';
+import { removeConversion } from '../state';
+import type { Conversion } from '../types';
 import { HistoryItem } from './HistoryItem';
 
 interface HistoryItemProps {
     visibleHistory: Conversion[];
-    onDelete: (id: number) => void;
 }
 
 export function HistoryList({
-    visibleHistory,
-    onDelete,
+    visibleHistory
 }: HistoryItemProps) {
 
-    //const visibleHistory = getVisibleHistory(state)
+    const { updateState } = useConverterStore()
+
+    function handleDelete(id: number) {
+        updateState(prev => removeConversion(prev, id))
+    }
 
     return (
         <>
@@ -22,7 +26,7 @@ export function HistoryList({
                         <li key={conversion.id}>
                             <HistoryItem
                                 conversion={conversion}
-                                onDelete={onDelete}
+                                onDelete={handleDelete}
                             />
                         </li>
                     ))}

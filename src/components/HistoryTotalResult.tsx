@@ -1,11 +1,19 @@
+import { useConverterStore } from '../hooks/useConverterStore';
+import { clearVisibleHistory, getTotals } from '../state';
 import { Button } from './Button';
+import type { Conversion } from '../types';
 
 interface TotalResultProps {
-    totalResults: Record<string, number>;
-    onClear: () => void;
+    visibleHistory: Conversion[];
 }
 
-export function TotalResult({ totalResults, onClear }: TotalResultProps) {
+export function TotalResult({ visibleHistory }: TotalResultProps) {
+
+    const { updateState } = useConverterStore()
+    const totalResults = getTotals(visibleHistory)
+    function handleClear() {
+        updateState(prev => clearVisibleHistory(prev))
+    }
 
     return (
         <>
@@ -20,7 +28,7 @@ export function TotalResult({ totalResults, onClear }: TotalResultProps) {
                 </output>
                 <Button
                     className="clear_history"
-                    onClick={onClear}
+                    onClick={handleClear}
                     text="Clear All">
                 </Button>
             </div>
