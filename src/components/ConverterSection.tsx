@@ -7,10 +7,8 @@ import { Button } from './Button';
 import { Message } from './Message';
 import { useConverterStore } from '../hooks/useConverterStore';
 
-interface ConverterSectionProps {
-}
 
-export function ConverterSection({ }: ConverterSectionProps) {
+export function ConverterSection() {
 
     const { getSyncState, updateState, rates } = useConverterStore();
 

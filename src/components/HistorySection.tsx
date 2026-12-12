@@ -4,10 +4,7 @@ import { TotalResult } from './HistoryTotalResult';
 import { getVisibleHistory } from '../state';
 import { useConverterStore } from "../hooks/useConverterStore";
 
-interface HistorySectionProps {
-
-}
-export function HistorySection({ }: HistorySectionProps) {
+export function HistorySection() {
 
     const { getSyncState } = useConverterStore();
     const visibleHistory = getVisibleHistory(getSyncState)
