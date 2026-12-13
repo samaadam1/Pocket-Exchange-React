@@ -2,10 +2,10 @@ import { ConverterSection } from "./components/ConverterSection";
 import { HistorySection } from "./components/HistorySection";
 import { Card } from "./components/Card";
 import { useHistorySync } from "./hooks/useHistorySync";
-import { useRates } from "./hooks/useRates";
+import { useLoadRates } from "./hooks/useLoadRates";
 
 export default function App() {
-  useRates();
+  useLoadRates();
   useHistorySync();
   return (
     <main>

@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { loadRates } from "../rates";
 import { store } from "../store";
 
-export function useRates() {
+export function useLoadRates() {
     useEffect(() => {
         loadRates().then((loaded) => {
             store.updateState((prev) => ({

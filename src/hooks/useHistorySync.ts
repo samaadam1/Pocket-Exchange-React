@@ -9,5 +9,5 @@ export function useHistorySync() {
     useEffect(() => {
         saveHistory(getSyncState);
         saveLastId();
-    }, [getSyncState]);
+    }, [getSyncState.history]);
 }
