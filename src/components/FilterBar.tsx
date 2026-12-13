@@ -2,7 +2,7 @@ import { useConverterStore } from "../hooks/useConverterStore";
 import type { CurrencyCode } from "../types";
 import { SelectField } from "./SelectField";
 
-interface FilterBarProps{
+interface FilterBarProps {
     title: string;
     //className?: string;
     filterId: string;
@@ -16,7 +16,8 @@ export function FilterBar({
     filterValue,
     includeAll = false,
 }: FilterBarProps) {
-    const { updateState, rates } = useConverterStore()
+    const { getSyncState, updateState } = useConverterStore()
+    const rates = getSyncState.rates;
     const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
 
     function handleFilterChange(e: React.ChangeEvent<HTMLSelectElement>) {

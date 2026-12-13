@@ -7,10 +7,11 @@ import { Button } from './Button';
 import { Message } from './Message';
 import { useConverterStore } from '../hooks/useConverterStore';
 
-
 export function ConverterSection() {
 
-    const { getSyncState, updateState, rates } = useConverterStore();
+    const { getSyncState, updateState } = useConverterStore();
+
+    const rates = getSyncState.rates;
 
     const [amountText, setAmountText] = useState("");
     const [result, setResult] = useState("");
@@ -64,8 +65,12 @@ export function ConverterSection() {
         setAmountText(e.target.value);
     }
 
-    function handleSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
+    function handleToSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
         updateState(prev => ({ ...prev, to: e.target.value as CurrencyCode }))
+    }
+
+    function handleFromSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
+        updateState(prev => ({ ...prev, from: e.target.value as CurrencyCode }))
     }
     function handleSwapClick() {
         updateState(prev => swapCurrencies(prev))
@@ -85,7 +90,7 @@ export function ConverterSection() {
                     label="From:"
                     value={getSyncState.from}
                     options={currencies}
-                    onChange={handleSelectChange}
+                    onChange={handleFromSelectChange}
                 />
                 <Button
                     text="Swap"
@@ -96,7 +101,7 @@ export function ConverterSection() {
                     label="To:"
                     value={getSyncState.to}
                     options={currencies}
-                    onChange={handleSelectChange}
+                    onChange={handleToSelectChange}
                 />
             </div>
             <Button

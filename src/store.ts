@@ -56,7 +56,9 @@ function createInitialState(): AppState {
         history: savedHistory ?? [],
         filter: "",
         status: "loading",
+        rates: null,
     };
 }
 
 export const store = createStore(createInitialState());
+

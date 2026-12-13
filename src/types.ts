@@ -20,5 +20,6 @@ export interface AppState {
     history: Conversion[];
     filter: CurrencyCode | "";
     status: statusState;
+    rates: Record<CurrencyCode, number> | null;
 
 }
