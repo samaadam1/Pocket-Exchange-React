@@ -1,7 +1,6 @@
-import { useConverterStore } from '../hooks/useConverterStore';
-import { removeConversion } from '../state';
 import type { Conversion } from '../types';
 import { HistoryItem } from './HistoryItem';
+import { useAppDispatch } from '../hooks/AppProvider';
 
 interface HistoryItemProps {
     visibleHistory: Conversion[];
@@ -11,10 +10,10 @@ export function HistoryList({
     visibleHistory
 }: HistoryItemProps) {
 
-    const { updateState } = useConverterStore()
+    const dispatch = useAppDispatch()
 
     function handleDelete(id: number) {
-        updateState(prev => removeConversion(prev, id))
+        dispatch({ type: "deleteConversion", id });
     }
 
     return (

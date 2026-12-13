@@ -1,22 +1,24 @@
 import React, { useState } from 'react';
 import type { CurrencyCode } from '../types'
-import { convert, AddConversion, swapCurrencies, nextId } from '../state';
+import { convert, nextId } from '../state';
 import { InputNumber } from './InputNumber';
 import { SelectField } from './SelectField';
 import { Button } from './Button';
 import { Message } from './Message';
-import { useConverterStore } from '../hooks/useConverterStore';
+import { useAppDispatch, useRates, useAppState } from '../hooks/AppProvider';
 
 
 export function ConverterSection() {
 
-    const { getSyncState, updateState, rates } = useConverterStore();
+    const state = useAppState();
+    const rates = useRates();
+    const dispatch = useAppDispatch()
 
     const [amountText, setAmountText] = useState("");
     const [result, setResult] = useState("");
     const [message, setMessage] = useState("");
 
-    const statusIsLoading = getSyncState.status === "loading";
+    const statusIsLoading = state.status === "loading";
     const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : [];
 
 
@@ -27,22 +29,22 @@ export function ConverterSection() {
             setResult("");
             return;
         }
-        const value = handleConversionValueCalculation(amount);
+        const result = handleConversionValueCalculation(amount);
         const id = nextId();
         const date = new Date().toISOString();
-        updateState(prev => AddConversion(prev, amount, value, id, date));
+        dispatch({ type: "addConversion", payload: { amount, result, id, date } });
     }
 
     function handleConversionValueCalculation(amount: number): number {
-        const value = convert(amount, getSyncState.from, getSyncState.to, rates!);
+        const value = convert(amount, state.from, state.to, rates!);
         setMessage("");
-        setResult(`${amount} ${getSyncState.from} = ${value.toFixed(2)} ${getSyncState.to}`);
+        setResult(`${amount} ${state.from} = ${value.toFixed(2)} ${state.to}`);
         return value;
     }
     function handleValidateAmountMessage(amount: number): boolean {
         if (!rates) return false;
 
-        if (!getSyncState.from || !getSyncState.to) {
+        if (!state.from || !state.to) {
             setMessage("Please fill in all fields");
             return false;
         }
@@ -64,11 +66,17 @@ export function ConverterSection() {
         setAmountText(e.target.value);
     }
 
-    function handleSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
-        updateState(prev => ({ ...prev, to: e.target.value as CurrencyCode }))
+    function handleFromSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
+        const selectedFrom = e.target.value as CurrencyCode;
+        dispatch({ type: "setFrom", from: selectedFrom });
+    }
+
+    function handleToSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
+        const selectedTo = e.target.value as CurrencyCode;
+        dispatch({ type: "setTo", to: selectedTo });
     }
     function handleSwapClick() {
-        updateState(prev => swapCurrencies(prev))
+        dispatch({ type: "swapCurrencies" });
     }
 
     return (
@@ -83,9 +91,9 @@ export function ConverterSection() {
                 <SelectField
                     id="from"
                     label="From:"
-                    value={getSyncState.from}
+                    value={state.from}
                     options={currencies}
-                    onChange={handleSelectChange}
+                    onChange={handleFromSelectChange}
                 />
                 <Button
                     text="Swap"
@@ -94,9 +102,9 @@ export function ConverterSection() {
                 <SelectField
                     id="to"
                     label="To:"
-                    value={getSyncState.to}
+                    value={state.to}
                     options={currencies}
-                    onChange={handleSelectChange}
+                    onChange={handleToSelectChange}
                 />
             </div>
             <Button

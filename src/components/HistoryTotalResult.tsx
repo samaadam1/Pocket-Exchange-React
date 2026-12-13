@@ -1,18 +1,17 @@
-import { useConverterStore } from '../hooks/useConverterStore';
-import { clearVisibleHistory, getTotals } from '../state';
+import { getTotals } from '../state';
 import { Button } from './Button';
 import type { Conversion } from '../types';
+import { useAppDispatch } from '../hooks/AppProvider';
 
 interface TotalResultProps {
     visibleHistory: Conversion[];
 }
 
 export function TotalResult({ visibleHistory }: TotalResultProps) {
-
-    const { updateState } = useConverterStore()
+    const dispatch = useAppDispatch();
     const totalResults = getTotals(visibleHistory)
     function handleClear() {
-        updateState(prev => clearVisibleHistory(prev))
+        dispatch({ type: "clearVisibleHistory" });
     }
 
     return (

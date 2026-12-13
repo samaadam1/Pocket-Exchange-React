@@ -1,8 +1,8 @@
-import { useConverterStore } from "../hooks/useConverterStore";
 import type { CurrencyCode } from "../types";
 import { SelectField } from "./SelectField";
+import { useAppDispatch, useRates, useAppState } from '../hooks/AppProvider';
 
-interface FilterBarProps{
+interface FilterBarProps {
     title: string;
     //className?: string;
     filterId: string;
@@ -16,12 +16,13 @@ export function FilterBar({
     filterValue,
     includeAll = false,
 }: FilterBarProps) {
-    const { updateState, rates } = useConverterStore()
+    const dispatch = useAppDispatch();
+    const rates = useRates();
     const currencies = rates ? (Object.keys(rates) as CurrencyCode[]) : []
 
     function handleFilterChange(e: React.ChangeEvent<HTMLSelectElement>) {
         const selectedFilter = e.target.value as CurrencyCode | ""
-        updateState(prev => ({ ...prev, filter: selectedFilter }))
+        dispatch({ type: "setFilter", filter: selectedFilter });
     }
     return (
         <div className="filter_header">
