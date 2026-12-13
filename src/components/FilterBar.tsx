@@ -1,6 +1,6 @@
 import type { CurrencyCode } from "../types";
 import { SelectField } from "./SelectField";
-import { useAppDispatch, useRates, useAppState } from '../hooks/AppProvider';
+import { useAppDispatch, useRates } from '../hooks/AppProvider';
 
 interface FilterBarProps {
     title: string;
