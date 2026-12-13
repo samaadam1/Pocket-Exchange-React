@@ -24,7 +24,6 @@ src/
 ├─ reducer.ts                  Action type + reducer(state, action)
 ├─ rates.ts                    Loads exchange rates
 ├─ storage.ts                  localStorage helpers (history, last id)
-├─ store.ts                    Earlier external-store version (no longer used)
 ├─ hooks/
 │  └─ AppProvider.tsx          useReducer + three contexts + useAppState / useRates / useAppDispatch
 └─ components/
